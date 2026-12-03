@@ -32,6 +32,9 @@
     "@capacitor/cli": "^8.0.0",
     "tsx": "^4.23.15"
   },
+  "overrides": {
+  "tar": "^8.0.5"
+},
   "allowScripts": {
     "better-sqlite3@13.1.1": true,
     "esbuild@0.28.2": true

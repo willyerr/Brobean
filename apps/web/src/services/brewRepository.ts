@@ -33,3 +33,21 @@ export const brewRepository = {
       : (await api.get(`/preparations/${id}/parameters`)).data;
   },
 };
+
+export const preparationRepository = {
+  async create(input: { name: string; note?: string }): Promise<Preparation> {
+    return isNativeApp() ? localPreparationRepository.createPreparation(input) : (await api.post('/preparations', input)).data;
+  },
+  async update(id: number, input: { name?: string; note?: string | null }): Promise<Preparation> {
+    return isNativeApp() ? localPreparationRepository.updatePreparation(id, input) : (await api.put(`/preparations/${id}`, input)).data;
+  },
+  async archive(id: number): Promise<Preparation> {
+    return isNativeApp() ? localPreparationRepository.archivePreparation(id) : (await api.patch(`/preparations/${id}/archive`)).data;
+  },
+  async restore(id: number): Promise<Preparation> {
+    return isNativeApp() ? localPreparationRepository.restorePreparation(id) : (await api.patch(`/preparations/${id}/restore`)).data;
+  },
+  async updateParameters(id: number, parameters: Array<{ key: string; enabled: boolean; phase?: string; sortOrder?: number; required?: boolean }>): Promise<PreparationParameter[]> {
+    return isNativeApp() ? localPreparationRepository.updatePreparationParameters(id, parameters) : (await api.put(`/preparations/${id}/parameters`, { parameters })).data;
+  },
+};

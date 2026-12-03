@@ -5,15 +5,16 @@ import {
   Routes,
   Route,
   Navigate,
-  Link,
 } from 'react-router-dom';
 
-import AppLayout from './layouts/AppLayout';
+import AppLayout, { MorePage } from './layouts/AppLayout';
 import BeanCatalog from './pages/BeanCatalog';
 import BeanDetail from './pages/BeanDetail';
 import Dashboard from './pages/Dashboard';
 import BrewLog from './pages/BrewLog';
 import BrewDetail from './pages/BrewDetail';
+import PreparationLibrary from './pages/PreparationLibrary';
+import RecipeLibrary from './pages/RecipeLibrary';
 
 function PlaceholderPage({
   title,
@@ -36,28 +37,6 @@ function PlaceholderPage({
   );
 }
 
-function MorePage() {
-  return (
-    <main className="page-wrap">
-      <section className="intro-block">
-        <div className="eyebrow">
-          <span className="eyebrow-line" />
-          BROBEAN WORKSPACE
-        </div>
-        <h1 id="page-title">More.</h1>
-        <p className="intro-copy">
-          Explore additional tools and preferences.
-        </p>
-      </section>
-
-      <div className="more-page-links">
-        <Link to="/statistics">Statistics →</Link>
-        <Link to="/settings">Settings →</Link>
-      </div>
-    </main>
-  );
-}
-
 function App() {
   return (
     <BrowserRouter>
@@ -70,6 +49,8 @@ function App() {
 
           <Route path="/brews" element={<BrewLog />} />
           <Route path="/brews/:id" element={<BrewDetail />} />
+          <Route path="/preparations" element={<PreparationLibrary />} />
+          <Route path="/recipes" element={<RecipeLibrary />} />
 
           <Route
             path="/equipment"

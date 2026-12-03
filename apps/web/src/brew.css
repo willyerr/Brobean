@@ -117,3 +117,48 @@
   .brew-form-actions button { width: 100%; }
   .brew-rating button { font-size: 26px; }
 }
+
+/* Preparation & Recipe Libraries */
+.library-page { padding-bottom: 90px; }
+.library-method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.library-method-card { display:flex; align-items:center; gap:14px; min-width:0; padding:18px; border:1px solid var(--color-border); border-radius:12px; background:var(--color-surface); color:var(--color-text); text-align:left; cursor:pointer; transition:transform .18s,box-shadow .18s; }
+.library-method-card:hover,.recipe-card:hover { transform:translateY(-2px); box-shadow:0 10px 26px #2928240b; }
+.library-method-icon,.recipe-card-icon { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:10px; background:#f1eee6; color:var(--color-primary); font-size:21px; }
+.library-method-copy { display:grid; flex:1; min-width:0; gap:5px; }
+.library-method-copy strong { font-family:Georgia,serif; font-size:19px; font-weight:400; }
+.library-method-copy small { overflow:hidden; color:var(--color-text-secondary); font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+.library-method-tag { color:var(--color-text-secondary); font-size:8px; font-weight:800; letter-spacing:.8px; }
+.library-search { width:min(360px,65%); min-height:37px; padding:0 12px; border:1px solid var(--color-border); border-radius:7px; background:white; color:var(--color-text); font:inherit; }
+.library-archived-toggle { display:flex; align-items:center; gap:7px; font-size:11px; }
+.library-archived-toggle input,.library-parameter input { accent-color:var(--color-primary); }
+.library-detail { margin-top:36px; }
+.library-back { margin:0 0 23px; padding:0; border:0; background:none; color:var(--color-primary); font-size:11px; font-weight:750; cursor:pointer; }
+.library-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.library-parameter-group { margin-top:25px; border-top:1px solid var(--color-border); }
+.library-parameter-group h3 { margin:20px 0 10px; color:var(--color-primary); font-size:10px; font-weight:850; letter-spacing:1.1px; text-transform:uppercase; }
+.library-parameter { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:56px; padding:9px 2px; border-bottom:1px solid var(--color-border); }
+.library-parameter span { display:grid; gap:4px; }
+.library-parameter strong { color:var(--color-text); font-size:12px; }
+.library-parameter small { color:var(--color-text-secondary); font-size:10px; text-transform:capitalize; }
+.library-parameter input { width:17px; height:17px; }
+.library-modal-backdrop { position:fixed; z-index:100; inset:0; display:flex; align-items:center; justify-content:center; overflow:auto; padding:22px; background:#1e211db0; }
+.library-modal { width:min(620px,100%); max-height:calc(100vh - 44px); overflow:auto; box-shadow:0 20px 70px #0003; }
+.recipe-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.recipe-card { position:relative; display:flex; min-height:210px; flex-direction:column; align-items:flex-start; gap:11px; padding:19px; border:1px solid var(--color-border); border-radius:12px; background:var(--color-surface); color:var(--color-text); text-align:left; cursor:pointer; transition:transform .18s,box-shadow .18s; }
+.recipe-card-method { color:var(--color-primary); font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+.recipe-card strong { font-family:Georgia,serif; font-size:22px; font-weight:400; }
+.recipe-card-meta { color:var(--color-text-secondary); font-size:10px; }
+.recipe-card-meta i { padding:0 4px; font-style:normal; }
+.recipe-card .brew-card-arrow { position:absolute; right:18px; bottom:16px; }
+.recipe-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:25px 0; }
+.recipe-metrics > div { display:grid; gap:7px; padding:14px; border:1px solid var(--color-border); border-radius:9px; background:var(--color-surface); }
+.recipe-metrics small { color:var(--color-text-secondary); font-size:8px; font-weight:850; letter-spacing:1px; }
+.recipe-metrics strong { color:var(--color-text); font-family:Georgia,serif; font-size:19px; font-weight:400; }
+.recipe-steps { margin:0; color:var(--color-text-secondary); font-size:12px; line-height:1.9; white-space:pre-wrap; }
+.recipe-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media(max-width:900px){.recipe-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.library-method-grid,.recipe-card-grid{grid-template-columns:1fr}.library-method-card{padding:14px}.library-method-tag{display:none}.library-actions{width:100%}.recipe-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.library-modal-backdrop{align-items:flex-start;padding:10px}.library-modal{max-height:calc(100vh - 20px)}}
+@media(max-width:420px){.recipe-form-grid{grid-template-columns:1fr}.library-search{width:60%}.recipe-card{min-height:180px}}
+.brew-library-shortcuts { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; }
+.brew-library-shortcuts a { color:var(--color-primary); font-size:10px; font-weight:750; text-decoration:none; }
+.brew-library-shortcuts a:hover { text-decoration:underline; }

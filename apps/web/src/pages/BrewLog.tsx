@@ -67,7 +67,7 @@ export default function BrewLog() {
         <BrewForm beans={beans} preparations={activePreparations} onSave={handleSave} onCancel={() => setIsFormOpen(false)} />
       ) : (
         <div className="brew-toolbar">
-          <div><span className="section-kicker">YOUR HISTORY</span><h2>Recent brews</h2></div>
+          <div><span className="section-kicker">YOUR HISTORY</span><h2>Recent brews</h2><div className="brew-library-shortcuts"><Link to="/preparations">Manage methods ↗</Link><Link to="/recipes">Open recipes ↗</Link></div></div>
           <button type="button" className="brew-new-button" onClick={() => setIsFormOpen(true)}><span>＋</span> Log a brew</button>
         </div>
       )}
