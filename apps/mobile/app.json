@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Brobean",
+    "slug": "brobean",
+    "scheme": "brobean",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite"
+    ],
+    "android": {
+      "package": "com.willyerr.brobean"
+    },
+    "ios": {
+      "bundleIdentifier": "com.willyerr.brobean"
+    }
+  }
+}
